@@ -1,10 +1,11 @@
 
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { getTasks, updateTask } from "../utils/taskStorage";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { getTasks, updateTask, deleteTask } from "../utils/taskStorage";
 
 function TaskDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [tasks, setTasks] = useState(() => getTasks());
 
@@ -24,6 +25,22 @@ function TaskDetail() {
     } catch (error) {
       console.error("Failed to update task status:", error);
       alert("Unable to update task status. Please try again.");
+    }
+  };
+
+  const handleDelete = () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this task? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      deleteTask(task.id);
+      navigate("/tasks");
+    } catch (error) {
+      console.error("Failed to delete task:", error);
+      alert("Unable to delete task. Please try again.");
     }
   };
 
@@ -98,6 +115,16 @@ function TaskDetail() {
             <span>Task ID</span>
             <strong>#{task.id}</strong>
           </div>
+        </div>
+
+        <div className="detail-actions">
+          <button
+            type="button"
+            className="detail-delete-button"
+            onClick={handleDelete}
+          >
+            <span>🗑</span> Delete Task
+          </button>
         </div>
       </div>
     </div>

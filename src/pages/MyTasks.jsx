@@ -1,10 +1,10 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getTasks } from "../utils/taskStorage";
+import { getTasks, deleteTask } from "../utils/taskStorage";
 
 function MyTasks() {
-  const [tasks] = useState(() => getTasks());
+  const [tasks, setTasks] = useState(() => getTasks());
 
   const formatDate = (date) => {
     if (!date) return "-";
@@ -17,6 +17,22 @@ function MyTasks() {
         day: "numeric",
       }
     );
+  };
+
+  const handleDelete = (taskId) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this task? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const updatedTasks = deleteTask(taskId);
+      setTasks(updatedTasks);
+    } catch (error) {
+      console.error("Failed to delete task:", error);
+      alert("Unable to delete task. Please try again.");
+    }
   };
 
   return (
@@ -74,12 +90,24 @@ function MyTasks() {
                   {task.status}
                 </span>
 
-                <Link
-                  to={`/tasks/${task.id}`}
-                  className="view-task-link"
-                >
-                  View →
-                </Link>
+                <div className="task-actions">
+                  <Link
+                    to={`/tasks/${task.id}`}
+                    className="view-task-link"
+                  >
+                    View →
+                  </Link>
+
+                  <button
+                    type="button"
+                    className="delete-task-button"
+                    onClick={() => handleDelete(task.id)}
+                    aria-label={`Delete ${task.title}`}
+                    title="Delete task"
+                  >
+                    🗑
+                  </button>
+                </div>
               </div>
             ))}
           </div>

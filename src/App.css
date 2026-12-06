@@ -1536,3 +1536,74 @@ body,
 .task-row:hover {
   background: #FCF5F7;
 }
+
+
+/* ================================
+   TASK ACTIONS & DELETE BUTTON
+================================ */
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.delete-task-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #A12F48;
+  background: #F8E1E5;
+  border: 1px solid #EBC4CF;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-task-button:hover {
+  color: #FFFFFF;
+  background: #A12F48;
+  border-color: #A12F48;
+  transform: translateY(-2px);
+}
+
+
+/* ================================
+   TASK DETAIL DELETE ACTION
+================================ */
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #EEE8EC;
+}
+
+.detail-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 19px;
+  color: #A12F48;
+  background: #F8E1E5;
+  border: 1px solid #EBC4CF;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.detail-delete-button:hover {
+  color: #FFFFFF;
+  background: #A12F48;
+  border-color: #A12F48;
+  transform: translateY(-1px);
+}

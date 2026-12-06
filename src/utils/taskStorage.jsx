@@ -93,3 +93,16 @@ export function updateTask(taskId, updatedData) {
 
   return updatedTasks;
 }
+
+
+export function deleteTask(taskId) {
+  const currentTasks = getTasks();
+
+  const updatedTasks = currentTasks.filter(
+    (task) => String(task.id) !== String(taskId)
+  );
+
+  saveTasks(updatedTasks);
+
+  return updatedTasks;
+}
