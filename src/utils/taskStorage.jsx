@@ -78,3 +78,18 @@ export function addTask(newTask) {
 
   return updatedTasks;
 }
+
+
+export function updateTask(taskId, updatedData) {
+  const currentTasks = getTasks();
+
+  const updatedTasks = currentTasks.map((task) =>
+    String(task.id) === String(taskId)
+      ? { ...task, ...updatedData }
+      : task
+  );
+
+  saveTasks(updatedTasks);
+
+  return updatedTasks;
+}

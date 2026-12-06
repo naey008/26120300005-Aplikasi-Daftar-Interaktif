@@ -1456,3 +1456,83 @@ body,
     flex-direction: column;
   }
 }
+
+
+/* ================================
+   TASK STATUS SELECT
+================================ */
+
+.status-select {
+  width: 100%;
+  max-width: 190px;
+  min-height: 38px;
+  padding: 8px 12px;
+  color: #713047;
+  background: #F3DCE3;
+  border: 1px solid #D9AEBE;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.status-select:focus {
+  border-color: #713047;
+  box-shadow: 0 0 0 3px rgba(113, 48, 71, 0.12);
+}
+
+.status-select option {
+  color: #292330;
+  background: #FFFFFF;
+}
+
+
+/* ================================
+   TASK STATUS BADGES
+================================ */
+
+.status {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  min-width: 105px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+/* Pending - Warm Cream */
+.status-pending {
+  color: #80551F;
+  background: #F8E9CE;
+  border-color: #EBD5AA;
+}
+
+/* In Progress - Lavender */
+.status-in-progress {
+  color: #654477;
+  background: #E8E0F0;
+  border-color: #D3C2E2;
+}
+
+/* Completed - Sage Green */
+.status-completed {
+  color: #356347;
+  background: #E0EAE1;
+  border-color: #C5DCCB;
+}
+
+/* Task Row Hover */
+.task-row {
+  transition: background 0.2s ease;
+}
+
+.task-row:hover {
+  background: #FCF5F7;
+}

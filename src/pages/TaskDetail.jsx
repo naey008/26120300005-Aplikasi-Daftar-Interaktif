@@ -1,14 +1,31 @@
 
-import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
-import { getTasks } from "../utils/taskStorage";
+import { Link, useParams } from "react-router-dom";
+import { getTasks, updateTask } from "../utils/taskStorage";
 
 function TaskDetail() {
   const { id } = useParams();
 
-  const [tasks] = useState(() => getTasks());
+  const [tasks, setTasks] = useState(() => getTasks());
 
-  const task = tasks.find((item) => String(item.id) === id);
+  const task = tasks.find(
+    (item) => String(item.id) === String(id)
+  );
+
+  const handleStatusChange = (event) => {
+    const newStatus = event.target.value;
+
+    try {
+      const updatedTasks = updateTask(task.id, {
+        status: newStatus,
+      });
+
+      setTasks(updatedTasks);
+    } catch (error) {
+      console.error("Failed to update task status:", error);
+      alert("Unable to update task status. Please try again.");
+    }
+  };
 
   const formatDate = (date) => {
     if (!date) return "-";
@@ -38,7 +55,7 @@ function TaskDetail() {
         <div>
           <p className="section-subtitle">TASK INFORMATION</p>
           <h1>Task Detail</h1>
-          <p>View the complete information about your task.</p>
+          <p>View and manage the information about your task.</p>
         </div>
 
         <Link to="/tasks" className="back-button">
@@ -66,7 +83,15 @@ function TaskDetail() {
 
           <div className="detail-item">
             <span>Status</span>
-            <strong>{task.status}</strong>
+            <select
+              className="status-select"
+              value={task.status}
+              onChange={handleStatusChange}
+            >
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
           </div>
 
           <div className="detail-item">
