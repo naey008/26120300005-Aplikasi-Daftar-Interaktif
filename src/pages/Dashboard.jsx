@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { getTasks } from "../utils/taskStorage";
+import ApiPosts from "./ApiPosts";
 
 function Dashboard() {
   const [tasks] = useState(() => getTasks());
@@ -154,6 +155,8 @@ function Dashboard() {
           )}
         </div>
       </section>
+
+        <ApiPosts />
     </div>
   );
 }

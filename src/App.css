@@ -1278,3 +1278,181 @@ body,
     width: 100%;
   }
 }
+
+
+/* ================================
+   API PRODUCTIVITY INSIGHTS
+================================ */
+
+
+/* ================================
+   API PRODUCTIVITY INSIGHTS
+   COLORFUL DAYFLOW THEME
+================================ */
+
+.api-section {
+  margin-top: 30px;
+  padding: 28px;
+  background: #FFFDFB;
+  border: 1px solid #E4D5D9;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(113, 48, 71, 0.06);
+}
+
+.api-section .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.api-section .section-heading h2 {
+  color: #492234;
+  font-size: 21px;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.api-section .section-subtitle {
+  color: #843D5A;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.api-section .task-count {
+  color: #FFFFFF;
+  background: #713047;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Article Grid */
+.api-post-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+/* Article Cards */
+.api-post-card {
+  position: relative;
+  padding: 22px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Color variations */
+.api-post-card:nth-child(4n + 1) {
+  background: #F3DCE3;
+  border-color: #E9C2D0;
+}
+
+.api-post-card:nth-child(4n + 2) {
+  background: #E8E0F0;
+  border-color: #D6C7E5;
+}
+
+.api-post-card:nth-child(4n + 3) {
+  background: #F8E9CE;
+  border-color: #EED9AE;
+}
+
+.api-post-card:nth-child(4n + 4) {
+  background: #E0EAE1;
+  border-color: #C8DCCB;
+}
+
+.api-post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(83, 39, 57, 0.10);
+}
+
+/* Article Number */
+.api-post-number {
+  display: inline-block;
+  color: #713047;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Article Title */
+.api-post-card h3 {
+  color: #492234;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 14px 0 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Article Description */
+.api-post-card p {
+  color: #5D4B55;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Loading */
+.api-message {
+  padding: 30px;
+  text-align: center;
+  color: #713047;
+  background: #F8E8ED;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Error */
+.api-error {
+  padding: 24px;
+  text-align: center;
+  color: #713047;
+  background: #F8E1E5;
+  border: 1px solid #EBC4CF;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.api-error button {
+  margin-top: 14px;
+  padding: 10px 20px;
+  color: #FFFFFF;
+  background: #713047;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.api-error button:hover {
+  background: #512238;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .api-section {
+    padding: 20px;
+  }
+
+  .api-post-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .api-section .section-heading {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+}
