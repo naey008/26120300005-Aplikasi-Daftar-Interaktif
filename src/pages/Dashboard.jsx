@@ -36,7 +36,7 @@ function Dashboard() {
       <div className="welcome-section">
         <div>
           <p className="section-subtitle">YOUR OVERVIEW</p>
-          <h1>Good day! ✨</h1>
+          <h1>Good day! </h1>
           <p>Here's what's happening with your tasks today.</p>
         </div>
 
