@@ -1061,3 +1061,220 @@ body,
 .task-form {
   border: 1px solid #D8D0D5;
 }
+
+
+.empty-tasks {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.empty-tasks h3 {
+  color: #292330;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.empty-tasks p {
+  color: #625968;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+
+/* ================================
+   ADD NEW TASK PAGE
+================================ */
+
+.page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 40px 50px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.page-heading .section-label {
+  color: #713047;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 9px;
+}
+
+.page-heading h1 {
+  color: #292330;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-heading p:not(.section-label) {
+  color: #625968;
+  font-size: 14px;
+}
+
+/* Form Card */
+.task-form {
+  width: 100%;
+  max-width: 850px;
+  padding: 32px;
+  background: #FFFFFF;
+  border: 1px solid #D8D0D5;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(65, 43, 55, 0.04);
+}
+
+/* Form Group */
+.task-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 23px;
+}
+
+.task-form label {
+  color: #292330;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+/* Input, Select, Textarea */
+.task-form input,
+.task-form select,
+.task-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #D8D0D5;
+  border-radius: 9px;
+  background: #FFFEFE;
+  color: #292330;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-form input,
+.task-form select {
+  min-height: 46px;
+}
+
+.task-form textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.task-form input::placeholder,
+.task-form textarea::placeholder {
+  color: #928994;
+}
+
+/* Input Focus */
+.task-form input:focus,
+.task-form select:focus,
+.task-form textarea:focus {
+  border-color: #A65372;
+  box-shadow: 0 0 0 3px rgba(166, 83, 114, 0.12);
+}
+
+/* Two Column Fields */
+.task-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Validation Error */
+.task-form .error-message {
+  color: #C0394B;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* Form Buttons */
+.task-form .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #EEE8EC;
+}
+
+.task-form .btn-primary,
+.task-form .btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 23px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-form .btn-primary {
+  background: #713047;
+  color: #FFFFFF;
+  border: 1px solid #713047;
+}
+
+.task-form .btn-primary:hover {
+  background: #592338;
+  border-color: #592338;
+  transform: translateY(-1px);
+}
+
+.task-form .btn-secondary {
+  background: #FFFFFF;
+  color: #713047;
+  border: 1px solid #D8C5CE;
+}
+
+.task-form .btn-secondary:hover {
+  background: #F8EDF1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 25px 18px 35px;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .task-form {
+    padding: 22px 18px;
+  }
+
+  .task-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-form .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .task-form .btn-primary,
+  .task-form .btn-secondary {
+    width: 100%;
+  }
+}

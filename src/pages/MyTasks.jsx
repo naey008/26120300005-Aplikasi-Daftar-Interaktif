@@ -1,41 +1,23 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { getTasks } from "../utils/taskStorage";
 
 function MyTasks() {
-  const tasks = [
-    {
-      id: 1,
-      title: "Complete project documentation",
-      category: "University",
-      date: "December 7, 2026",
-      priority: "High",
-      status: "In Progress",
-    },
-    {
-      id: 2,
-      title: "Review weekly assignments",
-      category: "Study",
-      date: "December 8, 2026",
-      priority: "Medium",
-      status: "Pending",
-    },
-    {
-      id: 3,
-      title: "Organize personal schedule",
-      category: "Personal",
-      date: "December 9, 2026",
-      priority: "Low",
-      status: "Completed",
-    },
-    {
-      id: 4,
-      title: "Prepare presentation slides",
-      category: "University",
-      date: "December 10, 2026",
-      priority: "High",
-      status: "In Progress",
-    },
-  ];
+  const [tasks] = useState(() => getTasks());
+
+  const formatDate = (date) => {
+    if (!date) return "-";
+
+    return new Date(date + "T00:00:00").toLocaleDateString(
+      "en-US",
+      {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }
+    );
+  };
 
   return (
     <div className="tasks-page">
@@ -57,39 +39,51 @@ function MyTasks() {
           <span>{tasks.length} tasks</span>
         </div>
 
-        <div className="task-list">
-          {tasks.map((task) => (
-            <div className="task-row" key={task.id}>
-              <div className="task-main-info">
-                <h3>{task.title}</h3>
-                <p>{task.category}</p>
+        {tasks.length === 0 ? (
+          <div className="empty-tasks">
+            <h3>No tasks yet</h3>
+            <p>Start organizing your day by adding a new task.</p>
+            <Link to="/add-task" className="add-task-button">
+              + Create Your First Task
+            </Link>
+          </div>
+        ) : (
+          <div className="task-list">
+            {tasks.map((task) => (
+              <div className="task-row" key={task.id}>
+                <div className="task-main-info">
+                  <h3>{task.title}</h3>
+                  <p>{task.category}</p>
+                </div>
+
+                <span className="task-date">
+                  {formatDate(task.date)}
+                </span>
+
+                <span
+                  className={`priority priority-${task.priority.toLowerCase()}`}
+                >
+                  {task.priority}
+                </span>
+
+                <span
+                  className={`status status-${task.status
+                    .toLowerCase()
+                    .replace(" ", "-")}`}
+                >
+                  {task.status}
+                </span>
+
+                <Link
+                  to={`/tasks/${task.id}`}
+                  className="view-task-link"
+                >
+                  View →
+                </Link>
               </div>
-
-              <span className="task-date">{task.date}</span>
-
-              <span
-                className={`priority priority-${task.priority.toLowerCase()}`}
-              >
-                {task.priority}
-              </span>
-
-              <span
-                className={`status status-${task.status
-                  .toLowerCase()
-                  .replace(" ", "-")}`}
-              >
-                {task.status}
-              </span>
-
-              <Link
-                to={`/tasks/${task.id}`}
-                className="view-task-link"
-              >
-                View →
-              </Link>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

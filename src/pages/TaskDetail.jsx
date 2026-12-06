@@ -1,60 +1,33 @@
 
 import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { getTasks } from "../utils/taskStorage";
 
 function TaskDetail() {
   const { id } = useParams();
 
-  const tasks = [
-    {
-      id: 1,
-      title: "Complete project documentation",
-      category: "University",
-      date: "December 7, 2026",
-      priority: "High",
-      status: "In Progress",
-      description:
-        "Complete the project documentation and review all required sections before submission.",
-    },
-    {
-      id: 2,
-      title: "Review weekly assignments",
-      category: "Study",
-      date: "December 8, 2026",
-      priority: "Medium",
-      status: "Pending",
-      description:
-        "Review weekly learning materials and complete all outstanding assignments.",
-    },
-    {
-      id: 3,
-      title: "Organize personal schedule",
-      category: "Personal",
-      date: "December 9, 2026",
-      priority: "Low",
-      status: "Completed",
-      description:
-        "Organize daily activities and prepare a more structured personal schedule.",
-    },
-    {
-      id: 4,
-      title: "Prepare presentation slides",
-      category: "University",
-      date: "December 10, 2026",
-      priority: "High",
-      status: "In Progress",
-      description:
-        "Prepare presentation slides and organize the main points for the upcoming presentation.",
-    },
-  ];
+  const [tasks] = useState(() => getTasks());
 
-  const task = tasks.find((item) => item.id === Number(id));
+  const task = tasks.find((item) => String(item.id) === id);
+
+  const formatDate = (date) => {
+    if (!date) return "-";
+
+    return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
 
   if (!task) {
     return (
-      <div className="not-found-content">
-        <h1>Task Not Found</h1>
-        <p>The task you are looking for does not exist.</p>
-        <Link to="/tasks">Back to My Tasks</Link>
+      <div className="task-detail-page">
+        <div className="not-found-content">
+          <h1>Task Not Found</h1>
+          <p>The task you are looking for does not exist.</p>
+          <Link to="/tasks">Back to My Tasks</Link>
+        </div>
       </div>
     );
   }
@@ -83,7 +56,7 @@ function TaskDetail() {
         <div className="detail-information">
           <div className="detail-item">
             <span>Due Date</span>
-            <strong>{task.date}</strong>
+            <strong>{formatDate(task.date)}</strong>
           </div>
 
           <div className="detail-item">
