@@ -79,7 +79,10 @@ export const login = async (req, res) => {
     email: user.email,
     role: user.role,
   },
-  process.env.JWT_SECRET
+  process.env.JWT_SECRET,
+  {
+    expiresIn: process.env.JWT_EXPIRES_IN || "15m",
+  }
 );
 
     res.status(200).json({
