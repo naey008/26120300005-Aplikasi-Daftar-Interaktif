@@ -42,6 +42,10 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET belum dikonfigurasi");
+    }
+
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -68,15 +72,15 @@ export const login = async (req, res) => {
       });
     }
 
-    // Pembuatan token akan kita sempurnakan pada tahap berikutnya.
+    // token
     const token = jwt.sign(
-      {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-      },
-      "rahasia123"
-    );
+  {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+  },
+  process.env.JWT_SECRET
+);
 
     res.status(200).json({
       message: "Login berhasil",
