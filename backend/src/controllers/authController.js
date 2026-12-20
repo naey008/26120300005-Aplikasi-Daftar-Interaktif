@@ -1,8 +1,10 @@
 
 import pool from "../config/db.js";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
 
 // REGISTER
+
 export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -13,12 +15,14 @@ export const register = async (req, res) => {
       });
     }
 
-    // password disimpan tanpa hashing
+    // Hash password menggunakan bcrypt
+    const passwordHash = await bcrypt.hash(password, 12);
+
     const result = await pool.query(
       `INSERT INTO users (name, email, password, role)
        VALUES ($1, $2, $3, 'user')
        RETURNING id, name, email, role`,
-      [name, email, password]
+      [name, email, passwordHash]
     );
 
     res.status(201).json({
@@ -26,7 +30,8 @@ export const register = async (req, res) => {
       data: result.rows[0],
     });
   } catch (error) {
-    console.error(error.message);
+    console.error("Register error:", error.message);
+
     res.status(500).json({
       message: "Registrasi gagal",
     });
@@ -34,31 +39,36 @@ export const register = async (req, res) => {
 };
 
 // LOGIN
+
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email dan password wajib diisi",
+      });
+    }
 
     const result = await pool.query(
       "SELECT * FROM users WHERE email = $1",
       [email]
     );
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({
-        message: "Email tidak terdaftar",
-      });
-    }
-
     const user = result.rows[0];
 
-    if (password !== user.password) {
+    // Bandingkan password dengan hash di database
+    const passwordMatch = user
+      ? await bcrypt.compare(password, user.password)
+      : false;
+
+    if (!passwordMatch) {
       return res.status(401).json({
-        message: "Password salah",
+        message: "Email atau password salah",
       });
     }
 
-    // JWT secret ditulis langsung
-    // token tidak memiliki expiration
+    // Pembuatan token akan kita sempurnakan pada tahap berikutnya.
     const token = jwt.sign(
       {
         id: user.id,
@@ -73,7 +83,8 @@ export const login = async (req, res) => {
       token,
     });
   } catch (error) {
-    console.error(error.message);
+    console.error("Login error:", error.message);
+
     res.status(500).json({
       message: "Terjadi kesalahan server",
     });
