@@ -1,0 +1,12 @@
+{
+  "name": "daftar-kegiatan-backend",
+  "version": "1.0.0",
+  "description": "Backend API untuk Tugas 5 WAD03",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
