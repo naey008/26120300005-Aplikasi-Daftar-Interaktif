@@ -1,4 +1,4 @@
-
+import taskRoutes from "./routes/taskRoutes.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -14,6 +14,7 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+app.use("/api/tasks", taskRoutes);
 
 // Endpoint untuk mengecek server
 app.get("/", (req, res) => {
