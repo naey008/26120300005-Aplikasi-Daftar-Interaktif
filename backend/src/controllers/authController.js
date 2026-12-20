@@ -2,6 +2,7 @@
 import pool from "../config/db.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import crypto from "node:crypto";
 
 // REGISTER
 
@@ -99,22 +100,47 @@ export const login = async (req, res) => {
 };
 
 // LOGOUT
+
 export const logout = async (req, res) => {
-  res.status(200).json({
-    message: "Logout berhasil",
-  });
+  try {
+    const tokenHash = crypto
+      .createHash("sha256")
+      .update(req.token)
+      .digest("hex");
+
+    const expiresAt = new Date(
+      req.tokenPayload.exp * 1000
+    );
+
+    await pool.query(
+      `INSERT INTO revoked_tokens (token_hash, expires_at)
+       VALUES ($1, $2)
+       ON CONFLICT (token_hash) DO NOTHING`,
+      [tokenHash, expiresAt]
+    );
+
+    res.status(200).json({
+      message: "Logout berhasil. Token sudah dicabut.",
+    });
+  } catch (error) {
+    console.error("Logout error:", error.message);
+
+    res.status(500).json({
+      message: "Logout gagal",
+    });
+  }
 };
 
 // ADMIN ONLY
-export const adminOnly = async (req, res) => {
-  // role dipercaya dari request body
-  if (req.body.role !== "admin") {
-    return res.status(401).json({
-      message: "Akses ditolak",
-    });
-  }
 
+export const adminOnly = async (req, res) => {
   res.status(200).json({
     message: "Selamat datang di halaman admin",
+    user: {
+      id: req.user.id,
+      name: req.user.name,
+      email: req.user.email,
+      role: req.user.role,
+    },
   });
 };

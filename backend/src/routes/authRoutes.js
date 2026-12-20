@@ -8,11 +8,21 @@ import {
   adminOnly,
 } from "../controllers/authController.js";
 
+import {
+  authenticateToken,
+  requireAdmin,
+} from "../middleware/authMiddleware.js";
+
 const router = express.Router();
 
+// Register dan login tidak membutuhkan token
 router.post("/register", register);
 router.post("/login", login);
-router.post("/logout", logout);
-router.post("/admin", adminOnly);
+
+// Logout membutuhkan token valid
+router.post("/logout", authenticateToken, logout);
+
+// Endpoint khusus admin
+router.get("/admin", authenticateToken, requireAdmin, adminOnly);
 
 export default router;
