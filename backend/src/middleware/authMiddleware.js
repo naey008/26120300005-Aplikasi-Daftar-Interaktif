@@ -9,7 +9,7 @@ export const authenticateToken = async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(200).json({
+      return res.status(401).json({
         message: "Token tidak ditemukan",
       });
     }
