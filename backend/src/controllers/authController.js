@@ -1,8 +1,12 @@
-
 import pool from "../config/db.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import crypto from "node:crypto";
+
+import {
+  validateCredentials,
+  validateRegistration,
+} from "../utils/validation.js";
 
 // REGISTER
 
@@ -10,9 +14,15 @@ export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    const validation = validateRegistration({
+      name,
+      email,
+      password,
+    });
+
+    if (!validation.valid) {
       return res.status(400).json({
-        message: "Semua data wajib diisi",
+        message: validation.message,
       });
     }
 
@@ -49,9 +59,14 @@ export const login = async (req, res) => {
 
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    const validation = validateCredentials({
+      email,
+      password,
+    });
+
+    if (!validation.valid) {
       return res.status(400).json({
-        message: "Email dan password wajib diisi",
+        message: validation.message,
       });
     }
 
